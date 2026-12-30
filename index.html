@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProfilALDI — Portfolio Teknik Informatika & Web Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 antialiased">
+
+    <!-- Header / Navbar (Tanpa Logo) -->
+    <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-emerald-900/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="text-2xl font-extrabold tracking-tight text-emerald-400">
+                Profil<span class="text-white">ALDI</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#tentang" class="hover:text-emerald-400 transition">Tentang Saya</a>
+                <a href="#proyek" class="hover:text-emerald-400 transition">Proyek</a>
+                <a href="#keahlian" class="hover:text-emerald-400 transition">Keahlian</a>
+                <a href="#pendidikan" class="hover:text-emerald-400 transition">Pendidikan</a>
+                <a href="https://wa.me/6282148354635" target="_blank" class="px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-500 transition shadow-sm shadow-emerald-900/40">
+                    Hubungi Saya
+                </a>
+            </nav>
+
+            <!-- Tombol Mobile -->
+            <button id="menuBtn" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-900" aria-label="Buka menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-900 border-t border-emerald-900/50 px-4 py-3 space-y-2 text-sm font-medium">
+            <a href="#tentang" class="block py-2 text-slate-300 hover:text-emerald-400">Tentang Saya</a>
+            <a href="#proyek" class="block py-2 text-slate-300 hover:text-emerald-400">Proyek</a>
+            <a href="#keahlian" class="block py-2 text-slate-300 hover:text-emerald-400">Keahlian</a>
+            <a href="#pendidikan" class="block py-2 text-slate-300 hover:text-emerald-400">Pendidikan</a>
+            <a href="https://wa.me/6282148354635" target="_blank" class="block text-center mt-2 px-4 py-2 rounded-lg bg-emerald-600 text-white">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-b from-emerald-950/40 to-slate-950 border-b border-emerald-900/40 py-16 md:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-800/60 text-emerald-400 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Berbasis di Palu, Sulawesi Tengah
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-white leading-tight">
+                    Hijjatul Jasrialdi
+                </h1>
+                <p class="text-lg font-medium text-emerald-400">
+                    Mahasiswa Teknik Informatika · Full-Stack Web Developer · Cybersecurity & IoT Enthusiast
+                </p>
+                <p class="text-slate-400 leading-relaxed max-w-2xl">
+                    Pengembang aplikasi web yang berfokus pada React, Vite, Node.js, Express, dan MySQL. Berpengalaman membangun sistem informasi operasional, deployment VPS, pengujian keamanan aplikasi web, serta prototipe IoT berbasis ESP32.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="https://wa.me/6282148354635" target="_blank" class="px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-500 transition shadow-lg shadow-emerald-950/50">
+                        Konsultasi via WhatsApp
+                    </a>
+                    <a href="#proyek" class="px-6 py-3 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-semibold hover:border-emerald-600 hover:text-white transition">
+                        Lihat Portofolio
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kartu Profil dengan Foto & Statistik -->
+            <div class="lg:col-span-5">
+                <div class="bg-slate-900/80 border border-emerald-900/50 rounded-2xl p-6 sm:p-8 shadow-xl shadow-black/40">
+                    <!-- Slot Foto Profil -->
+                    <div class="flex flex-col items-center text-center pb-6 mb-6 border-b border-slate-800">
+                        <div class="relative w-32 h-32 mb-4">
+                            <img 
+                                src="gambar/profil.jpeg" 
+                                alt="Foto Profil Hijjatul Jasrialdi" 
+                                class="w-32 h-32 rounded-full object-cover border-4 border-emerald-500/80 shadow-lg shadow-emerald-950/60 bg-slate-800"
+                            >
+                        </div>
+                        <h2 class="text-xl font-bold text-white">Hijjatul Jasrialdi</h2>
+                        <p class="text-sm text-emerald-400 mt-0.5">Web Developer & Informatics</p>
+                        <p class="text-xs text-slate-400 mt-1">Jl. Lombok, Palu, Sulawesi Tengah</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3.5">
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+                            <p class="text-lg font-extrabold text-emerald-400">Full-Stack</p>
+                            <p class="text-xs text-slate-400 mt-0.5">React · Node.js · MySQL</p>
+                        </div>
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+                            <p class="text-lg font-extrabold text-emerald-400">VPS</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Nginx · PM2 · SSL</p>
+                        </div>
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+                            <p class="text-lg font-extrabold text-emerald-400">Security</p>
+                            <p class="text-xs text-slate-400 mt-0.5">OWASP ZAP · Nmap · Wireshark</p>
+                        </div>
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+                            <p class="text-lg font-extrabold text-emerald-400">IoT</p>
+                            <p class="text-xs text-slate-400 mt-0.5">ESP32 · Blynk · Arduino</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Saya & Nilai Utama -->
+    <section id="tentang" class="py-16 md:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="max-w-3xl">
+                <h2 class="text-3xl font-bold text-white">Tentang Saya</h2>
+                <p class="mt-4 text-slate-400 leading-relaxed">
+                    Saya adalah mahasiswa Teknik Informatika yang aktif mengembangkan solusi digital berbasis web dari tahap perancangan database, pembuatan API, antarmuka responsif, hingga deployment di server VPS Linux.
+                </p>
+                <p class="mt-4 text-slate-400 leading-relaxed">
+                    Selain pengembangan web, saya juga mendalami pengujian keamanan aplikasi (web security testing), analisis jaringan menggunakan Kali Linux, Nmap, dan Wireshark, serta perancangan perangkat Internet of Things (IoT) menggunakan mikrokontroler ESP32.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-bold text-white mb-6">Nilai yang Saya Pegang</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 hover:border-emerald-800/80 transition">
+                        <div class="text-2xl mb-3">⚡</div>
+                        <h4 class="font-bold text-white">Terstruktur</h4>
+                        <p class="text-sm text-slate-400 mt-2">Menulis kode yang rapi, terorganisir, dan mudah dikembangkan di masa depan.</p>
+                    </div>
+                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 hover:border-emerald-800/80 transition">
+                        <div class="text-2xl mb-3">🔒</div>
+                        <h4 class="font-bold text-white">Keamanan</h4>
+                        <p class="text-sm text-slate-400 mt-2">Memperhatikan autentikasi, kontrol akses berbasis peran, dan proteksi data pengguna.</p>
+                    </div>
+                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 hover:border-emerald-800/80 transition">
+                        <div class="text-2xl mb-3">🧩</div>
+                        <h4 class="font-bold text-white">Problem Solving</h4>
+                        <p class="text-sm text-slate-400 mt-2">Berfokus pada penyelesaian masalah operasional nyata melalui teknologi yang tepat guna.</p>
+                    </div>
+                    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800 hover:border-emerald-800/80 transition">
+                        <div class="text-2xl mb-3">💡</div>
+                        <h4 class="font-bold text-white">Adaptif</h4>
+                        <p class="text-sm text-slate-400 mt-2">Terus belajar mengikuti perkembangan teknologi web, cloud, dan keamanan siber.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pengalaman & Proyek -->
+    <section id="proyek" class="py-16 md:py-20 bg-slate-900/50 border-y border-emerald-900/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-white">Proyek & Pengalaman</h2>
+                <p class="text-slate-400 mt-2">Beberapa proyek aplikasi, keamanan siber, dan perangkat IoT yang telah dikerjakan.</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Proyek 1 -->
+                <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-emerald-800/70 transition">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Sistem Kasir & Inventori Toko Perabotan</h3>
+                            <p class="text-sm font-medium text-emerald-400">Full-Stack Web Application · Deployment VPS</p>
+                        </div>
+                        <span class="inline-flex w-fit px-3 py-1 rounded-full bg-emerald-950 border border-emerald-800/60 text-emerald-400 text-xs font-semibold">2026</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Aplikasi kasir (POS) dan manajemen inventori berbasis web dengan sistem autentikasi, hak akses bertingkat (super admin, admin, kasir), serta ekspor laporan penjualan ke Excel, CSV, dan PDF.
+                    </p>
+                    <ul class="space-y-1.5 text-sm text-slate-300 mb-5">
+                        <li><span class="text-emerald-400">▸</span> Membangun backend API menggunakan Node.js, Express, dan database MySQL</li>
+                        <li><span class="text-emerald-400">▸</span> Deployment ke VPS dengan Nginx, PM2, dan SSL Certbot</li>
+                        <li><span class="text-emerald-400">▸</span> Pengujian keamanan dasar menggunakan OWASP ZAP, Nmap, dan Wireshark</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-950 border border-slate-800 rounded-md text-xs font-medium text-emerald-300">React</span>
+                        <span class="px-2.5 py-1 bg-slate-950 border border-slate-800 rounded-md text-xs font-medium text-emerald-300">Tailwind CSS</span>
+                        <span class="px-2.5 py-1 bg-slate-950 border border-slate-800 rounded-md text-xs font-medium text-emerald-300">Node.js</span>
+                        <span class="px-2.5 py-1 bg-slate-950 border border-slate-800 rounded-md text-xs font-medium text-emerald-300">MySQL</span>
+                    </div>
+                </article>
+
+                <!-- Proyek 2 -->
+                <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-emerald-800/70 transition">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Sistem Monitoring Operasional SPBE</h3>
+                            <p class="text-sm font-medium text-emerald-400">Rancangan Tugas Akhir · Web App</p>
+                        </div>
+                        <span class="inline-flex w-fit px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">Berjalan</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Perancangan sistem monitoring operasional dan manajemen data berbasis web untuk mengelola arus tabung gas masuk/keluar, perizinan pemilik, tabung rusak/perbaikan, serta restock truk tangki.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-950 border border-slate-800 rounded-md text-xs font-medium text-emerald-300">Analisis Sistem</span>
+                        <span class="px-2.5 py-1 bg-slate-950 border border-slate-800 rounded-md text-xs font-medium text-emerald-300">Web Development</span>
+                        <span class="px-2.5 py-1 bg-slate-950 border border-slate-800 rounded-md text-xs font-medium text-emerald-300">Database Design</span>
+                    </div>
+                </article>
+
+                <!-- Proyek 3 -->
+                <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-emerald-800/70 transition">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Prototipe Pintu Otomatis Touchless (IoT)</h3>
+                            <p class="text-sm font-medium text-emerald-400">Hardware & Internet of Things</p>
+                        </div>
+                        <span class="inline-flex w-fit px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold">2026</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Merancang sistem pintu otomatis tanpa sentuh menggunakan ESP32, sensor ultrasonik HC-SR04, motor servo, serta pemantauan dan kontrol jarak jauh melalui aplikasi Blynk IoT.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 bg-slate-950 border border-slate-800 rounded-md text-xs font-medium text-emerald-300">ESP32</span>
+                        <span class="px-2.5 py-1 bg-slate-950 border border-slate-800 rounded-md text-xs font-medium text-emerald-300">HC-SR04</span>
+                        <span class="px-2.5 py-1 bg-slate-950 border border-slate-800 rounded-md text-xs font-medium text-emerald-300">Blynk IoT</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keahlian & Toolkit -->
+    <section id="keahlian" class="py-16 md:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-7">
+                <h2 class="text-3xl font-bold text-white mb-6">Keahlian Utama</h2>
+                <div class="space-y-5 bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-800">
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-1.5 text-slate-200">
+                            <span>HTML, CSS & Tailwind CSS</span>
+                            <span class="text-emerald-400">90%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-1.5 text-slate-200">
+                            <span>React, Vite & JavaScript</span>
+                            <span class="text-emerald-400">85%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-1.5 text-slate-200">
+                            <span>Node.js, Express & MySQL</span>
+                            <span class="text-emerald-400">88%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-1.5 text-slate-200">
+                            <span>Server Deployment (VPS, Nginx, PM2)</span>
+                            <span class="text-emerald-400">77%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 77%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-semibold mb-1.5 text-slate-200">
+                            <span>Cybersecurity & Network Analysis</span>
+                            <span class="text-emerald-400">85%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5">
+                <h2 class="text-3xl font-bold text-white mb-6">Toolkit & Teknologi</h2>
+                <div class="bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-800">
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">VS Code</span>
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">Tailwind CSS</span>
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">React & Vite</span>
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">Node.js</span>
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">Express.js</span>
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">MySQL</span>
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">Python</span>
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">Kali Linux</span>
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">OWASP ZAP</span>
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">Nmap</span>
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">Wireshark</span>
+                        <span class="px-3 py-1.5 bg-slate-950 border border-slate-800 text-emerald-300 rounded-lg text-sm font-medium">ESP32</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pendidikan -->
+    <section id="pendidikan" class="py-16 md:py-20 bg-slate-900/50 border-t border-emerald-900/40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-6">Pendidikan</h2>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 flex items-start gap-4 max-w-2xl">
+                <div class="text-3xl">🎓</div>
+                <div>
+                    <h3 class="text-lg font-bold text-white">S1 Teknik Informatika</h3>
+                    <p class="text-sm text-emerald-400 font-medium mt-0.5">Palu, Sulawesi Tengah</p>
+                    <p class="text-sm text-slate-400 mt-2">
+                        Fokus pada pengembangan perangkat lunak berbasis web, jaringan komputer, keamanan siber, dan Internet of Things (IoT).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/60 border-t border-emerald-950 text-slate-400 pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800/80">
+                <!-- Tentang Saya -->
+                <div>
+                    <h3 class="text-xl font-extrabold text-emerald-400 tracking-tight">
+                        Profil<span class="text-white">ALDI</span>
+                    </h3>
+                    <p class="text-sm text-slate-400 mt-4 leading-relaxed">
+                        Portofolio pribadi Hijjatul Jasrialdi — mahasiswa Teknik Informatika yang berfokus pada pengembangan aplikasi web, keamanan siber, dan IoT.
+                    </p>
+                    <p class="text-sm text-slate-400 mt-3">
+                        <span class="text-slate-200 font-medium">Lokasi:</span> Jl. Lombok, Palu, Sulawesi Tengah
+                    </p>
+                </div>
+
+                <!-- Link Cepat -->
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Link Cepat</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#" class="hover:text-emerald-400 transition">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-emerald-400 transition">Tentang Saya</a></li>
+                        <li><a href="#proyek" class="hover:text-emerald-400 transition">Proyek</a></li>
+                        <li><a href="#keahlian" class="hover:text-emerald-400 transition">Keahlian</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak -->
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Kontak</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-emerald-400">📍</span>
+                            <span>Jl. Lombok, Palu, Sulawesi Tengah</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-400">✉️</span>
+                            <a href="mailto:aldi0772020@gmail.com" class="hover:text-emerald-400 transition">aldi0772020@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-400">📱</span>
+                            <a href="https://wa.me/6282148354635" target="_blank" class="hover:text-emerald-400 transition">+6282148354635</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-slate-500">
+                © 2026 ProfilALDI. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
